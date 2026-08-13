@@ -132,6 +132,14 @@ transition:.4s;
 }
 
 
+/* Mandatory field red star */
+.form-label::after {
+    content: " *";
+    color: #dc3545;
+    font-weight: 700;
+    margin-left: 3px;
+}
+
 /* =========================================================
    GITHUB PAGES / MOBILE RESPONSIVE FIX
    ========================================================= */
@@ -426,6 +434,24 @@ required>
 
 </div>
 
+<div class="col-md-6 mb-3">
+
+<label class="form-label">
+
+Retire Date
+
+</label>
+
+<input
+type="text"
+id="retireDate"
+class="form-control"
+placeholder="DD-MM-YYYY"
+maxlength="10"
+required>
+
+</div>
+
 <div class="col-12 mb-3">
 
 <label class="form-label">
@@ -555,7 +581,7 @@ Save Registration
 
 
 <script>
-  const SCRIPT_URL="https://script.google.com/macros/s/AKfycbxqbOUdc-aiEN4pyfmEep-g9ND8dJDCZHidLnDPTNd_UtcUbqcfV4c_4jzHlJ6oy7D7hA/exec";
+  const SCRIPT_URL="https://script.google.com/macros/s/AKfycbytHRPkL2JaS85tBAXI_A0_Qo6xdDAJnxcrSWlbCx5Cbzunvrh7cL3k53bpIUbthau__Q/exec";
 
 let cropper;
 let cropModal;
@@ -716,7 +742,7 @@ const form=document.getElementById("teacherForm");
 
 form.addEventListener("input",function(){
 
-let total=8;
+let total=9;
 
 let filled=0;
 
@@ -733,6 +759,8 @@ if(bloodGroup.value!="") filled++;
 if(dob.value!="") filled++;
 
 if(doj.value!="") filled++;
+
+if(retireDate.value!="") filled++;
 
 if(address.value!="") filled++;
 
@@ -768,6 +796,11 @@ return;
 
 if(mobile.value.length!=10){
 alert("Enter Valid Mobile Number");
+return;
+}
+
+if(retireDate.value==""){
+alert("Enter Retire Date");
 return;
 }
 
@@ -892,8 +925,11 @@ this.value=result;
 
 }
 
+const retireDate = document.getElementById("retireDate");
+
 autoDateFormat(document.getElementById("dob"));
 autoDateFormat(document.getElementById("doj"));
+autoDateFormat(retireDate);
 
 //==============================
 // EMPLOYEE ID LIVE CHECK
